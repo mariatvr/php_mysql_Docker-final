@@ -1,5 +1,7 @@
 FROM php:8.5.0-apache
 ARG DEBIAN_FRONTEND=noninteractive
+
+## Drivers de BBDD
 RUN docker-php-ext-install mysqli
 # Incluir driver alternativo para la BBDD
 RUN docker-php-ext-install pdo

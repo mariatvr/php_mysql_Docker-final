@@ -7,7 +7,7 @@ class Digimon{
     private int $defensa;
 
 //php solo permite un constructor
-    public __construct (string $nombre, string $tipo, int ataque, int defensa) {
+    public function __construct (string $nombre, string $tipo, int $ataque, int $defensa) {
         $this->nombre = $nombre;
         $this->tipo = $tipo;
         $this->ataque = $ataque;
@@ -15,8 +15,7 @@ class Digimon{
     }
 
     public function saludar(): string{
-        return "Soy {$this->nombre"}, tipo {this->tipo}.";
+        return "Soy {$this->nombre}, tipo {$this->tipo}.";
     }
-}
 
-?>
+}
