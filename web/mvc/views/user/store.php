@@ -25,5 +25,5 @@ if ($_REQUEST["evento"]=="crear"){
 }
 
 if ($_REQUEST["evento"]=="modificar"){
-    $controlador->editar ($id, $arrayUser);
+    $controlador->editar ($_REQUEST["id"],$arrayUser);
 }

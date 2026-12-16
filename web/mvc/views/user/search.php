@@ -15,14 +15,22 @@ if (isset($_REQUEST["evento"])) {
             $users = $controlador->listar();
             $mostrarDatos = true;
             break;
+            /*-------------------------------------------------------------------------------*/
+        /*HE AÑADIDO LOS $_REQUEST DE TIPOBUSQUEDA Y BUSQUEDAPOR Y LOS HE AÑADIDO AL CONTROLADOR->BUSCAR*/ 
+            /*-------------------------------------------------------------------------------*/
         case "filtrar":
-            $texto = ($_REQUEST["busqueda"]) ?? "";
-            $campo = ($_REQUEST["campo"]) ?? "";
-            $modo = ($_REQUEST["modo"]) ?? "";
-            $users = $controlador->buscar($texto, $campo, $modo);
+            $usuario = ($_REQUEST["busqueda"]) ?? "";
+            $tipoBusqueda = ($_REQUEST["tipoBusqueda"]);
+            $busquedaPor = ($_REQUEST["busquedaPor"]);
+            //es borrable Parametro con nombre
+            $users = $controlador->buscar($usuario, $tipoBusqueda, $busquedaPor, comprobarSiEsBorrable: true);
             break;
+
+
+/*
+            //este borrar no hace nada
         case "borrar":
-            $visibilidad = "visibility";
+            $visibilidad = "visible";
             $mostrarDatos = true;
             $clase = "alert alert-success";
             //Mejorar y poner el nombre/usuario
@@ -32,8 +40,14 @@ if (isset($_REQUEST["evento"])) {
                 $mensaje = "ERROR!!! No se ha podido borrar el usuario con id: {$_REQUEST['id']}";
             }
             break;
+
+            */
     }
 } ?>
+
+
+
+
 <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
         <h1 class="h3">Buscar Usuario</h1>
@@ -45,18 +59,20 @@ if (isset($_REQUEST["evento"])) {
         <div>
         <form action="index.php?tabla=user&accion=buscar&evento=filtrar" method="POST">
             <div class="form-group">
-                <label for="usuario">Buscar Usuario</label>
-                <select name="campo" id="campo" class="form-control" placeholder="Campo a buscar" required>
-                    <option value="id">Id</option>
-                    <option value="usuario">Usuario</option>
+                <!------------------------------------------------>
+                <!--HE QUITADO EL LABEL Y HE AÑADIDO LOS SELECTS-->
+                <!------------------------------------------------>
+                <select name="busquedaPor" id="busquedaPor" class="form-control">
+                    <option value="id">ID</option>
                     <option value="name">Nombre</option>
-                    <option value="email">Email</option>
+                    <option value="usuario">Usuario</option>
+                    <option value="email">email</option>
                 </select>
-                <select name="modo" id="modo" class="form-control" placeholder="Modo de búsqueda" required>
-                    <option value="empieza">Empieza por</option>
-                    <option value="acaba">Acaba en</option>
+                <select name="tipoBusqueda" id="tipoBusqueda" class="form-control">
+                    <option value="empiezaPor">Empieza Por</option>
+                    <option value="acabaEn">Acaba en</option>
                     <option value="contiene">Contiene</option>
-                    <option value="igual">Igual a</option>
+                    <option value="igualA">Igual a</option>
                 </select>
                 <input type="text" required class="form-control" id="busqueda" name="busqueda" value="<?= $usuario ?>" placeholder="Buscar por Usuario">
             </div>
@@ -68,7 +84,7 @@ if (isset($_REQUEST["evento"])) {
         </form>
         </div>
         <?php
-        if ($mostrarDatos) {
+        if ($mostrarDatos) { //tabla listar
         ?>
             <table class="table table-light table-hover">
                 <thead class="table-dark">
@@ -90,9 +106,18 @@ if (isset($_REQUEST["evento"])) {
                             <td><?= $user->usuario ?></td>
                             <td><?= $user->name ?></td>
                             <td><?= $user->email ?></td>
-                            <td><a class="btn btn-danger" href="index.php?tabla=user&accion=borrar&id=<?= $id ?>"><i class="fa fa-trash"></i> Borrar</a></td>
-                            <td><a class="btn btn-success" href="index.php?tabla=user&accion=editar&id=<?= $id ?>"><i class="fas fa-pencil-alt"></i> Editar</a></td>
+                            <td>
+                            <?php
+                            $disable="";$ruta="index.php?tabla=user&accion=borrar&id={$id}";
+                            if (isset($user->esBorrable) && $user->esBorrable==false){
+                            $disable="disabled"; $ruta="#";
+                            }
+                            ?>
+                            <a class="btn btn-danger <?= $disable?>" href="<?=$ruta?>"><i class="fa fa-trash"></i> Borrar</a></td>
+                        <td><a class="btn btn-success" href="index.php?tabla=user&accion=editar&id=<?=$id?>"><i class="fa fa-pencil"></i>Editar</a></td>
                         </tr>
+
+
                     <?php
                     endforeach;
 

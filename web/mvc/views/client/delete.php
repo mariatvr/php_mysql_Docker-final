@@ -1,6 +1,6 @@
 <?php
-    require_once "controllers/clientsController.php";
-    //pagina invisible
+require_once "controllers/clientsController.php";
+//pagina invisible
 if (!isset ($_REQUEST["id"])){
    header('location:index.php' );
    exit();
@@ -8,5 +8,5 @@ if (!isset ($_REQUEST["id"])){
 //recoger datos
 $id=$_REQUEST["id"];
 
-$controlador= new ClientsController();
+$controlador= new clientsController();
 $borrado=$controlador->borrar ($id);

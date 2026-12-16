@@ -14,14 +14,14 @@ $mensaje = "";
 $clase = "alert alert-success";
 $mostrarForm = true;
 if ($user == null) {
-    $visibilidad = "visbility";
+    $visibilidad = "visible";
     $mensaje = "El usuario con id: {$id} no existe. Por favor vuelva a la pagina anterior";
     $clase = "alert alert-danger";
     $mostrarForm = false;
 }
 else if (isset($_REQUEST["evento"]) && $_REQUEST["evento"] == "modificar") {
-    $visibilidad = "vibility";
-    $mensaje = "Usuario con id {$id} USER: {$user->usuario} NOMBRE: {$user->name} Modificado con éxito";
+    $visibilidad = "visible";
+    $mensaje = "Usuario con id {$id}, nombre: {$user->name}, usuario: {$user->usuario} Modificado con éxito";
     if (isset($_REQUEST["error"])) {
         $mensaje = "No se ha podido modificar el id {$id}";
         $clase = "alert alert-danger";
@@ -33,7 +33,7 @@ else if (isset($_REQUEST["evento"]) && $_REQUEST["evento"] == "modificar") {
         <h1 class="h3">Editar Usuario con Id: <?= $id ?></h1>
     </div>
     <div id="contenido">
-        <div id="msg" name="msg" class="<?= $clase ?>" <?= $visibilidad ?>> <?= $mensaje ?> </div>
+        <div id="msg" name="msg" class="<?= $clase ?>" <?= $visibilidad ?> > <?= $mensaje ?> </div>
         <?php
         if ($mostrarForm) {
         ?>

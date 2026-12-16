@@ -3,9 +3,9 @@
 function router (){
     $url = $_SERVER["REQUEST_URI"];
 
+
 // si pongo sólo la barra asumo que es ruta por defecto
     if (substr ($url,-1)=="/") return "views/inicio.php";
-
     if (!strpos ($url,"index.php"))return"views/404.php";
 
 // si hay index y no hay tabla Vista por defecto
@@ -13,25 +13,25 @@ function router (){
 
     $tablas=[
         "user"=>[//defino las acciones permitidas para esa tabla
-            "crear"=>"create.php",
-            "guardar"=>"store.php",
-            "ver"=> "show.php",
-            "listar"=>"list.php",
-            "buscar"=>"search.php",
-            "borrar"=>"delete.php",
-            "editar"=>"edit.php",
-            "mostrar"=>"mostrar.php"
-    ], "client"=>[
-        "crear"=>"create.php",
-        "guardar"=>"store.php",
-        "ver"=> "show.php",
-        "listar"=>"list.php",
-        "buscar"=>"search.php",
-        "borrar"=>"delete.php",
-        "editar"=>"edit.php",
-        "mostrar"=>"mostrar.php",
-        "nueva"=>"nueva.php"
-    ]
+                "crear"=>"create.php",
+                "guardar" => "store.php",
+                "ver"=> "show.php",
+                "listar"=>"list.php",
+		        "buscar"=>"search.php",
+                "borrar"=>"delete.php",
+                "editar"=>"edit.php"
+        ],
+
+        "client"=>[ //añadir routas para clientes
+                "crear"=>"create.php",
+                "guardar" => "store.php",
+                "ver"=> "show.php",
+                "listar"=>"list.php",
+		        "buscar"=>"search.php",
+                "borrar"=>"delete.php",
+                "editar"=>"edit.php"
+
+        ]
     ];
     $tabla= $_REQUEST["tabla"];
     if (!isset($tablas[$tabla])) return"views/404.php"; 
@@ -44,6 +44,7 @@ function router (){
    
     // Por ejemplo si recibo la tabla=user y accion= listar
     // esto llamará a la vista
-    // views/user/list.php dentro del require
+    // views/user/list.php dentro del requir
     return "views/{$tabla}/{$tablas[$tabla][$accion]}";
+
 }

@@ -1,4 +1,4 @@
-,<?php
+<?php
 require_once "controllers/clientsController.php";
 if (!isset($_REQUEST['id'])) {
     header("location:index.php");
@@ -8,7 +8,7 @@ if (!isset($_REQUEST['id'])) {
     // No poner exit puede provocar acciones no esperadas dificiles de depurar
 }
 $id = $_REQUEST['id'];
-$controlador = new clientsController();
+$controlador = new ClientsController();
 $client = $controlador->ver($id);
 ?>
 <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
@@ -20,12 +20,13 @@ $client = $controlador->ver($id);
             <div >
                 <h5 class="card-title">ID: <?= $client->id ?> <br>NOMBRE: <?= $client->contact_name ?></h5>
                 <p class="card-text">
-                    ID Fiscal: <?= $client->idFiscal ?><br>
-                    Email: <?= $client->contact_email ?><br>
-                    Teléfono: <?= $client->contact_phone_number ?><br>
-                    Empresa: <?= $client->company_name ?><br>
-                    Dirección: <?= $client->company_address ?><br>
-                    Teléfono Empresa: <?= $client->company_phone_number ?><br>
+                    idFsical: <?= $client->idFiscal ?> <br>
+                    contact_email: <?= $client->contact_email ?><br>
+                    contact_phone_number: <?= $client->contact_phone_number ?><br>
+                    company_name: <?= $client->company_name ?><br>
+                    company_address: <?= $client->company_address ?><br>
+                    company_phone_number: <?= $client->company_phone_number ?><br>
+                    
                 </p>
                 <a href="index.php" class="btn btn-primary">Volver a Inicio</a>
             </div>

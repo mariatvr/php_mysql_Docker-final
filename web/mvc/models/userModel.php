@@ -10,120 +10,191 @@ class UserModel
         $this->conexion = db::conexion();
     }
 
-    //la ? significa qeu devuelve entero o null
     public function insert(array $user): ?int //devuelve entero o null
     {
-        try{
         $sql = "INSERT INTO users(usuario, password, name, email)  VALUES (:usuario, :password, :name, :email);";
-        //el prepare prepara la plantilla
-        //el query es como el prepare pero no es tan seguro como el prepare, y query ejecuta y le da igual todo
-        $sentencia = $this->conexion->prepare($sql);
-        //mete los datos en la plantilla
-        $arrayDatos = [
-            ":usuario" => $user["usuario"],
-            ":password" => $user["password"],
-            ":name"    => $user["name"],
-            ":email" => $user["email"]
-        ];
-        //junta los datos en una sentencia
-        $resultado = $sentencia->execute($arrayDatos);
 
-        /*Pasar en el mismo orden de los ? execute devuelve un booleano. 
-        True en caso de que todo vaya bien, falso en caso contrario.*/
-        //Así podriamos evaluar
-        return ($resultado == true) ? $this->conexion->lastInsertId() : null;
+        try {
+            $sentencia = $this->conexion->prepare($sql);
+            $arrayDatos = [
+                ':usuario'=>$user["usuario"],
+                ':password'=>$user["password"],
+                ':name'=>$user["name"],
+                ':email'=>$user["email"],
+            ];
+            $resultado = $sentencia->execute($arrayDatos);
+
+            /*Pasar en el mismo orden de los ? execute devuelve un booleano. 
+            True en caso de que todo vaya bien, falso en caso contrario.*/
+            //Así podriamos evaluar
+            return ($resultado == true) ? $this->conexion->lastInsertId() : null;
         } catch (Exception $e) {
-            echo 'Excepción capturada: ',  $e->getMessage(), "<br>";
-            return false;
+            echo 'Excepción capturada: ', $e->getMessage(), "<br>";
+            return null;
         }
+
+
+
+
     }
+
     public function read(int $id): ?stdClass
     {
-        $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE id=:id");
+
+        try {
+            
+            $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE id=:id");
         $arrayDatos = [":id" => $id];
         $resultado = $sentencia->execute($arrayDatos);
         // ojo devuelve true si la consulta se ejecuta correctamente
         // eso no quiere decir que hayan resultados
-        if (!$resultado) return null;
+        if (!$resultado)
+            return null;
         //como sólo va a devolver un resultado uso fetch
         // DE Paso probamos el FETCH_OBJ
-        //el fetch devuelve la consulta
-        $user = $sentencia->fetch(PDO::FETCH_OBJ);
+        $user = $sentencia->fetch(PDO::FETCH_OBJ); //Objeto
         //fetch duevelve el objeto stardar o false si no hay persona
         return ($user == false) ? null : $user;
+        } catch (Exception $e) {
+            echo 'Excepción capturada: ', $e->getMessage(), "<br>";
+            return null;
+        
+        }
+        
     }
 
-    public function readAll():array 
-{
-    $sentencia = $this->conexion->query("SELECT * FROM users;");
-//usamos método query
-    $usuarios = $sentencia->fetchAll(PDO::FETCH_OBJ); 
-    return $usuarios;
- }
 
-public function delete (int $id):bool
-{
-    $sql="DELETE FROM users WHERE id =:id";
-    try {
-        $sentencia = $this->conexion->prepare($sql);
-        //devuelve true si se borra correctamente
-        //false si falla el borrado
-        $datos=[":id"=>$id];
-        //es lo mismo
-       // $resultado= $sentencia->execute([":id" => $id]);
-        $resultado= $sentencia->execute($datos);
-        return ($sentencia->rowCount ()<=0)?false:true;
-    }  catch (Exception $e) {
-        echo 'Excepción capturada: ',  $e->getMessage(), "<bR>";
-        return false;
+
+    public function readAll():array{
+        try {
+
+            $sentencia = $this->conexion->prepare("SELECT * FROM users;");
+            $sentencia->execute();
+
+            $usuarios= $sentencia->fetchAll(PDO::FETCH_OBJ); //cambiado a read all;
+            return $usuarios;
+            
+
+
+        } catch (Exception $e) {
+            echo 'Excepción capturada: ', $e->getMessage(), "<br>";
+            return [];
+        }
+
     }
-}
-
-public function edit (int $idAntiguo, array $arrayUsuario):bool{
-    try {
-            $sql="UPDATE users SET name = :name, email=:email, ";
-            $sql.= "usuario = :usuario, password= :password ";
-            $sql.= " WHERE id = :id;";
-            $arrayDatos=[
-                    ":id"=>$idAntiguo,
-                    ":usuario"=>$arrayUsuario["usuario"],
-                    ":password"=>$arrayUsuario["password"],
-                    ":name"=>$arrayUsuario["name"],
-                    ":email"=>$arrayUsuario["email"],
-                    ];
+    public function delete(int $id): bool
+    {
+        $sql = "DELETE FROM users WHERE id =:id";
+        try {
             $sentencia = $this->conexion->prepare($sql);
-            return $sentencia->execute($arrayDatos); 
-    } catch (Exception $e) {
-            echo 'Excepción capturada: ',  $e->getMessage(), "<bR>";
+            //devuelve true si se borra correctamente
+            //false si falla el borrado
+            $resultado = $sentencia->execute([":id" => $id]);
+            return ($sentencia->rowCount() <= 0) ? false : true;
+        } catch (Exception $e) {
+            echo 'Excepción capturada: ', $e->getMessage(), "<br>";
             return false;
+        }
+    }
+
+
+    public function edit(int $idAntiguo, array $arrayUsuario): bool
+    {
+        try {
+            $sql = "UPDATE users SET name = :name, email=:email, ";
+            $sql .= "usuario = :usuario, password= :password ";
+            $sql .= " WHERE id = :id;";
+            $arrayDatos = [
+                ":id" => $idAntiguo,
+                ":usuario" => $arrayUsuario["usuario"],
+                ":password" => $arrayUsuario["password"],
+                ":name" => $arrayUsuario["name"],
+                ":email" => $arrayUsuario["email"],
+            ];
+            $sentencia = $this->conexion->prepare($sql);
+            return $sentencia->execute($arrayDatos);
+        } catch (Exception $e) {
+            echo 'Excepción capturada: ', $e->getMessage(), "<br>";
+            return false;
+        }
+    }
+
+    public function search(string $usuario, string $tipoBusqueda, string $busquedaPor): array
+    {
+         /*-----------------------------------------------------*/
+         /*HE CAMBIADO TODO CON LOS SWITCH Y UN POCO EL CODIGO EN CUANTO A LAS CONSULTAS*/
+         /*-----------------------------------------------------*/
+        try {
+
+            switch ($tipoBusqueda) {
+                case "empiezaPor":
+                    $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE $busquedaPor LIKE :usuario");
+                    //ojo el si ponemos % siempre en comillas dobles "
+                    $arrayDatos = [":usuario" => "$usuario%"];
+                    $resultado = $sentencia->execute($arrayDatos);
+                    if (!$resultado)
+                        return [];
+                    $users = $sentencia->fetchAll(PDO::FETCH_OBJ);
+                    return $users;
+                    
+                case "acabaEn":
+                    $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE $busquedaPor LIKE :usuario");
+                    //ojo el si ponemos % siempre en comillas dobles "
+                    $arrayDatos = [":usuario" => "%$usuario"];
+                    $resultado = $sentencia->execute($arrayDatos);
+                    if (!$resultado)
+                        return [];
+                    $users = $sentencia->fetchAll(PDO::FETCH_OBJ);
+                    return $users;
+                    
+                case "contiene":
+                    $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE $busquedaPor LIKE :usuario");
+                    //ojo el si ponemos % siempre en comillas dobles "
+                    $arrayDatos = [":usuario" => "%$usuario%"];
+                    $resultado = $sentencia->execute($arrayDatos);
+                    if (!$resultado)
+                        return [];
+                    $users = $sentencia->fetchAll(PDO::FETCH_OBJ);
+                    return $users;
+                    
+                case "igualA":
+                    $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE $busquedaPor = :usuario");
+                    //ojo el si ponemos % siempre en comillas dobles "
+                    $arrayDatos = [":usuario" => $usuario];
+                    $resultado = $sentencia->execute($arrayDatos);
+                    if (!$resultado)
+                        return [];
+                    $users = $sentencia->fetchAll(PDO::FETCH_OBJ);
+                    return $users;
+                    
             }
+
+        } catch (Exception $e) {
+            echo 'Excepción capturada: ', $e->getMessage(), "<br>";
+        }
+
+    }
+
+    public function login(string $usuario,string $password): ?stdClass
+{
+    $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE usuario=:usuario and password=:contra");
+    $arrayDatos = [
+        ":usuario" => $usuario,
+        ":contra"=>$password
+    ];
+    $resultado = $sentencia->execute($arrayDatos);
+    if (!$resultado) return null;
+    $user = $sentencia->fetch(PDO::FETCH_OBJ);
+    //fetch devuelve el objeto stardar o false si no hay persona
+    return ($user == false) ? null : $user;
 }
 
-public function search (string $texto, string $campo, string $modo):array{
-    $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE $campo LIKE :busqueda");
-    //ojo el si ponemos % siempre en comillas dobles "
-    
-    switch ($modo) {
-        case "empieza":
-            $arrayDatos = "$texto%";
-            break;
-        case "acaba":
-            $arrayDatos = "%$texto";
-            break;
-        case "contiene":
-            $arrayDatos = "%$texto%";
-            break;
-        case "igual":
-            $arrayDatos = $texto;
-            break;
-        default:
-            $arrayDatos = "%$texto%";
-            break;
-    }
 
-    $resultado = $sentencia->execute([":busqueda" => $arrayDatos]);
-    if (!$resultado) return [];
-    $users = $sentencia->fetchAll(PDO::FETCH_OBJ);
-    return $users; 
-    }
+    public function exists(string $campo, string $valor):bool{
+   $sentencia = $this->conexion->prepare("SELECT * FROM users WHERE $campo=:valor");
+   $arrayDatos = [":valor" => $valor];
+   $resultado = $sentencia->execute($arrayDatos);
+   return (!$resultado || $sentencia->rowCount()<=0)?false:true;
+   }
+
 }

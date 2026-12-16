@@ -20,7 +20,13 @@
     </button>
     <div class="navbar-nav">
       <div class="nav-item text-nowrap">
-        <a class="nav-link px-3" href="#">Sign out</a>
+        <a class="nav-link px-3 disabled" href=""> Usuario Conectado: <?= $_SESSION["usuario"]->usuario . ", Nombre: " . $_SESSION["usuario"]->name . " " ?></a>
       </div>
     </div>
+    <div class="navbar-nav">
+      <div class="nav-item text-nowrap">
+        <a class="nav-link px-3" href="logout.php">Sign out</a>
+      </div>
+    </div>
+
   </header>

@@ -6,7 +6,7 @@ $clase = "alert alert-success";
 $visibilidad = "hidden";
 $mostrarDatos = false;
 $controlador = new ClientsController();
-$cliente = "";
+$client = "";
 
 if (isset($_REQUEST["evento"])) {
     $mostrarDatos = true;
@@ -15,25 +15,23 @@ if (isset($_REQUEST["evento"])) {
             $clients = $controlador->listar();
             $mostrarDatos = true;
             break;
+            /*-------------------------------------------------------------------------------*/
+        /*HE AÑADIDO LOS $_REQUEST DE TIPOBUSQUEDA Y BUSQUEDAPOR Y LOS HE AÑADIDO AL CONTROLADOR->BUSCAR*/ 
+            /*-------------------------------------------------------------------------------*/
         case "filtrar":
-            $texto = ($_REQUEST["busqueda"]) ?? "";
-            $campo = ($_REQUEST["campo"]) ?? "";
-            $modo = ($_REQUEST["modo"]) ?? "";
-            $clients = $controlador->buscar($texto, $campo, $modo);
+            $client = ($_REQUEST["busqueda"]) ?? "";
+            $tipoBusqueda = ($_REQUEST["tipoBusqueda"]);
+            $busquedaPor = ($_REQUEST["busquedaPor"]);
+            $clients = $controlador->buscar($client, $tipoBusqueda, $busquedaPor);
             break;
-        case "borrar":
-            $visibilidad = "visibility";
-            $mostrarDatos = true;
-            $clase = "alert alert-success";
-            //Mejorar y poner el nombre/usuario
-            $mensaje = "El cliente con id: {$_REQUEST['id']} Borrado correctamente";
-            if (isset($_REQUEST["error"])) {
-                $clase = "alert alert-danger ";
-                $mensaje = "ERROR!!! No se ha podido borrar el cliente con id: {$_REQUEST['id']}";
-            }
-            break;
+
+
     }
 } ?>
+
+
+
+
 <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
         <h1 class="h3">Buscar Cliente</h1>
@@ -45,20 +43,23 @@ if (isset($_REQUEST["evento"])) {
         <div>
         <form action="index.php?tabla=client&accion=buscar&evento=filtrar" method="POST">
             <div class="form-group">
-                <label for="cliente">Buscar Cliente</label>
-                <select name="campo" id="campo" class="form-control" placeholder="Campo a buscar" required>
-                    <option value="id">Id</option>
-                    <option value="idFiscal">ID Fiscal</option>
+                <!------------------------------------------------>
+                <!--HE QUITADO EL LABEL Y HE AÑADIDO LOS SELECTS-->
+                <!------------------------------------------------>
+                <select name="busquedaPor" id="busquedaPor" class="form-control">
+                    <option value="id">ID</option>
                     <option value="contact_name">Nombre</option>
+                    <option value="idFiscal">IdFiscal</option>
                     <option value="contact_email">Email</option>
                 </select>
-                <select name="modo" id="modo" class="form-control" placeholder="Modo de búsqueda" required>
-                    <option value="empieza">Empieza por</option>
-                    <option value="acaba">Acaba en</option>
+
+                <select name="tipoBusqueda" id="tipoBusqueda" class="form-control">
+                    <option value="empiezaPor">Empieza Por</option>
+                    <option value="acabaEn">Acaba en</option>
                     <option value="contiene">Contiene</option>
-                    <option value="igual">Igual a</option>
+                    <option value="igualA">Igual a</option>
                 </select>
-                <input type="text" required class="form-control" id="busqueda" name="busqueda" value="<?= $cliente ?>" placeholder="Buscar por Cliente">
+                <input type="text" required class="form-control" id="busqueda" name="busqueda"  value="<?= $client ?>" placeholder="Buscar por cliente">
             </div>
             <button type="submit" class="btn btn-success" name="Filtrar"><i class="fas fa-search"></i> Buscar</button>
         </form>
@@ -68,21 +69,17 @@ if (isset($_REQUEST["evento"])) {
         </form>
         </div>
         <?php
-        if ($mostrarDatos) {
+        if ($mostrarDatos) { //tabla listar
         ?>
             <table class="table table-light table-hover">
                 <thead class="table-dark">
                     <tr>
                         <th scope="col">ID</th>
-                        <th scope="col">ID Fiscal</th>
-                        <th scope="col">Nombre</th>
+                        <th scope="col">Cliente</th>
+                        <th scope="col">IdFiscal</th>
                         <th scope="col">Email</th>
-                        <th scope="col">Teléfono</th>
-                        <th scope="col">Empresa</th>
-                        <th scope="col">Dirección</th>
-                        <th scope="col">Teléfono Empresa</th>
-                        <th scope="col">Eliminar</th>
-                        <th scope="col">Editar</th>
+                        <th scope="col"></th>
+                        <th scope="col"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -91,13 +88,9 @@ if (isset($_REQUEST["evento"])) {
                     ?>
                         <tr>
                             <th scope="row"><?= $client->id ?></th>
-                            <td><?= $client->idFiscal ?></td>
                             <td><?= $client->contact_name ?></td>
+                            <td><?= $client->idFiscal?></td>
                             <td><?= $client->contact_email ?></td>
-                            <td><?= $client->contact_phone_number ?></td>
-                            <td><?= $client->company_name ?></td>
-                            <td><?= $client->company_address ?></td>
-                            <td><?= $client->company_phone_number ?></td>
                             <td><a class="btn btn-danger" href="index.php?tabla=client&accion=borrar&id=<?= $id ?>"><i class="fa fa-trash"></i> Borrar</a></td>
                             <td><a class="btn btn-success" href="index.php?tabla=client&accion=editar&id=<?= $id ?>"><i class="fas fa-pencil-alt"></i> Editar</a></td>
                         </tr>

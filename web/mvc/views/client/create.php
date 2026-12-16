@@ -3,40 +3,40 @@
     <h1 class="h3">Añadir Cliente</h1>
   </div>
   <div id="contenido">
-    <?php
-
-    $cadena = (isset($_REQUEST["error"])) ? "Error, ha fallado la inserción" : "";
-    $visibilidad = (isset($_REQUEST["error"])) ? "visible" : "invisible";
-    ?>
-    <div class="alert alert-danger <?= $visibilidad ?>"><?= $cadena ?></div>
+  <?php
+  $cadena=(isset($_REQUEST["error"]))?"Error, ha fallado la inserción":"";
+  $visibilidad=(isset($_REQUEST["error"]))?"visible":"invisible";
+  ?>
+<div class="alert alert-danger <?=$visibilidad?>" ><?=$cadena?></div>
     <form action="index.php?tabla=client&accion=guardar&evento=crear" method="POST">
       <div class="form-group">
-        <label fo r="idFiscal">CIF/NIF </label>
-        <input type="text" required class="form-control" id="idFiscal" name="idFiscal" aria-describedby="usuario" placeholder="Introduce DNI o CIF">
+        <label for="contact_name">Cliente</label>
+        <input type="text" required class="form-control" id="contact_name" name="contact_name" aria-describedby="contact_name" placeholder="Introduce cliente">
+        <small id="contact_name" class="form-text text-muted">Compartir tu cliente lo hace menos seguro.</small>
       </div>
       <div class="form-group">
-        <label for="contact_name">Nombre Contacto Cliente</label>
-        <input type="text" required class="form-control" id="contact_name" name="contact_name" placeholder="contact_name">
+        <label for="idFiscal">ID Fiscal</label>
+        <input type="idFiscal" required class="form-control" id="idFiscal" name="idFiscal" placeholder="idFiscal">
       </div>
       <div class="form-group">
-        <label for="contact_email">Email Contacto</label>
-        <input type="email" required class="form-control" id="contact_email" name="contact_email" placeholder="contact_email">
+        <label for="idFiscal">Email</label>
+        <input type="contact_email" required class="form-control" id="contact_email" name="contact_email" placeholder="Email de Cantacto">
       </div>
       <div class="form-group">
-        <label for="contact_phone_number">Telefono Persona Contacto </label>
-        <input type="tel" class="form-control" id="contact_phone_number" name="contact_phone_number" placeholder="contact_phone_number">
+        <label for="contact_phone_number">Teléfono</label>
+        <input type="text" class="form-control" id="contact_phone_number" name="contact_phone_number" placeholder="Introduce el teléfono">
       </div>
       <div class="form-group">
-        <label for="company_name">Nombre Empresa</label>
-        <input type="text" class="form-control" id="company_name" name="company_name" placeholder="company_name">
+        <label for="company_name">Nombre Compañía</label>
+        <input type="text" class="form-control" id="company_name" name="company_name" placeholder="Introduce el nombre de tu compañía">
       </div>
       <div class="form-group">
-        <label for="company_address">Dirección Empresa</label>
-        <input type="text" class="form-control" id="company_address" name="company_address" placeholder="company_address">
+        <label for="company_address">Dirección Compañía</label>
+        <input type="text" class="form-control" id="company_address" name="company_address" placeholder="Introduce la dirección de tu compañía">
       </div>
       <div class="form-group">
-        <label for="company_phone_number">Telefono Empresa</label>
-        <input type="tel" class="form-control" id="company_phone_number" name="company_phone_number" placeholder="company_phone_number">
+        <label for="company_phone_number">Teléfono Compañía</label>
+        <input type="text" class="form-control" id="company_phone_number" name="company_phone_number" placeholder="Introduce el teléfono de tu compañía">
       </div>
       <button type="submit" class="btn btn-primary">Guardar</button>
       <a class="btn btn-danger" href="index.php">Cancelar</a>

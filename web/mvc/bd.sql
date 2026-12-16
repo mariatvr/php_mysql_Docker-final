@@ -7,11 +7,11 @@ USE  mvc_pdo;
 
 CREATE TABLE `clients` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-   idFiscal varchar(9) NOT NULL COMMENT 'CIF DNI ESPANYOLES',
+  `idFiscal` varchar(9) NOT NULL COMMENT 'CIF DNI ESPANYOLES', --WARNING->>
   `contact_name` varchar(255) NOT NULL,
   `contact_email` varchar(255) NOT NULL,
   `contact_phone_number` varchar(255) DEFAULT NULL,
-  `company_name` varchar(255) NOT NULL,
+  `company_name` varchar(255) DEFAULT NULL,
   `company_address` varchar(255) DEFAULT NULL,
   `company_phone_number` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -42,7 +42,7 @@ CREATE TABLE `projects` (
   `description` text DEFAULT NULL,
   `deadline` date DEFAULT NULL,
   `status` varchar(255) NOT NULL DEFAULT 'Abierto',
-  `user_id` bigint(20) unsigned NOT NULL COMMENT 'JEFE DE PROYECTO',
+  `user_id` bigint(20) unsigned DEFAULT NULL COMMENT 'JEFE DE PROYECTO',
   `client_id` bigint(20) unsigned DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `projects_client_id_foreign` (`client_id`) USING BTREE,
@@ -60,9 +60,9 @@ CREATE TABLE `tasks` (
   `description` text DEFAULT NULL,
   `deadline` date DEFAULT NULL,
   `task_status` varchar(255) NOT NULL DEFAULT 'Abierto',
-  `user_id` bigint(20) unsigned NOT NULL COMMENT 'RESPONSABLE DE TAREA',
+  `user_id` bigint(20) unsigned DEFAULT NULL COMMENT 'RESPONSABLE DE TAREA',
   `client_id` bigint(20) unsigned DEFAULT NULL,
-  `project_id` bigint(20) unsigned NOT NULL,
+  `project_id` bigint(20) unsigned DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `tasks_client_id_foreign` (`client_id`) USING BTREE,
   KEY `tasks_project_id_foreign` (`project_id`) USING BTREE,
@@ -83,5 +83,14 @@ commit;
 
 insert into projects (name,description,deadline,status,user_id) value ('Proyecto Prueba', 'Muchas cosas','23/11/11','Abierto',1);
 insert into projects (name,description,deadline,status,user_id) value ('Proyecto Prueba2 ', 'Demasiado trabajo','24/01/11','Abierto',1);
+commit;
+
+INSERT INTO `clients` (`idFiscal`, `contact_name`, `contact_email`, `contact_phone_number`, `company_name`, `company_address`, `company_phone_number`) VALUES
+('B12345678', 'Carlos Martínez', 'carlos.martinez@example.com', '+34678901234', 'Tech Solutions S.L.', 'Calle Mayor 45, Madrid', '+34911223344'),
+('X98765432', 'Ana Gómez', 'ana.gomez@example.com', '+34671122334', 'Innovative Marketing SL', 'Avenida del Parque 10, Barcelona', '+34922334455'),
+('Y65432109', 'Luis Fernández', 'luis.fernandez@example.com', NULL, NULL, NULL, NULL),
+('Z56789012', 'María López', 'maria.lopez@example.com', '+34661234567', 'Global Trade Ltd.', 'Calle del Mar 78, Valencia', '+34933445566'),
+('K12378945', 'Sofía García', 'sofia.garcia@example.com', '+34670011223', 'Digital Minds S.L.', 'Calle Nueva 15, Sevilla', '+34955667788');
+
 commit;
 

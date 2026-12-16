@@ -1,5 +1,6 @@
 <?php
 ob_start();
+require_once "config/sessionControl.php";
 require_once("router/router.php");
 require_once("views/layout/head.php");
 
@@ -18,5 +19,5 @@ $vista = router();
 </div>
 <?php
 require_once("views/layout/footer.php");
-ob_end_flush();
+ob_flush();
 ?>
